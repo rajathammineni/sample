@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Raja Thammineni</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #0b1120;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.16);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148,163,184,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Top navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.88)
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* Layout */
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 16px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px 12px 26px;
+      }
+    }
+
+    /* Header / Profile */
+    header {
+      grid-column: 1 / -1;
+      background: linear-gradient(
+        145deg,
+        rgba(148, 163, 184, 0.08),
+        rgba(15, 23, 42, 0.96)
+      );
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .avatar-wrapper {
+      width: 110px;
+      height: 110px;
+      border-radius: 999px;
+      padding: 3px;
+      background: conic-gradient(
+        from 180deg,
+        #38bdf8,
+        #a855f7,
+        #22c55e,
+        #38bdf8
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-wrapper:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #020617;
+      background: #020617;
+    }
+
+    .headline {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .headline h1 {
+      font-size: 1.8rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .headline p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .headline small {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .contact {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: #cbd5f5;
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sections + cards */
+    section {
+      margin-top: 18px;
+    }
+
+    h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: radial-gradient(
+        circle at top left,
+        var(--accent-soft),
+        transparent 60%
+      );
+      padding: 12px 12px 14px;
+    }
+
+    /* Technologies */
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      border-radius: 999px;
+      padding: 4px 9px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .project-card {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 10px 12px;
+      background: var(--bg-alt);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at top right,
+        rgba(56, 189, 248, 0.18),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      border-color: rgba(56, 189, 248, 0.7);
+    }
+
+    .project-card:hover::after {
+      opacity: 1;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #e5e7ff;
+    }
+
+    .project-year {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-body {
+      font-size: 0.86rem;
+      color: #d1d5db;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* Contact card */
+    .contact-text {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    footer {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #6b7280;
+      text-align: center;
+      padding-top: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">Raja Thammineni</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <!-- Header / About -->
+    <header id="about">
+      <div class="avatar-wrapper" title="Click to scroll to contact">
+        <img src="raja.jpeg" alt="Raja Thammineni" class="avatar" />
+      </div>
+
+      <div class="headline">
+        <h1>Raja Thammineni</h1>
+        <p>Sr. Full‑Stack .NET Developer · AI & Cloud</p>
+        <small>Building enterprise applications in the cloud using AI.</small>
+
+        <div class="contact">
+          <div>Dallas, TX · Open to remote / hybrid / onsite</div>
+          <div>
+            Email:
+            <a href="mailto:thamraja9@gmail.com">thamraja9@gmail.com</a>
+            · Phone: +1 (203) 491‑9581
+          </div>
+          <div>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/raja9/" target="_blank" rel="noreferrer">
+              linkedin.com/in/raja9
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Left column: technologies + projects -->
+    <div>
+      <!-- Technologies -->
+      <section id="technologies">
+        <span class="pill">Technologies</span>
+        <div class="card">
+          <h2>Stack</h2>
+          <div class="tech-list">
+            <span class="tag">C# / .NET</span>
+            <span class="tag">.NET Core</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Python</span>
+            <span class="tag">TypeScript / Angular / React</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">T‑SQL</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Snowflake</span>
+            <span class="tag">Power BI / DAX</span>
+            <span class="tag">Azure</span>
+            <span class="tag">AWS</span>
+            <span class="tag">GCP (data)</span>
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">Docker</span>
+            <span class="tag">CI/CD</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <span class="pill">Projects</span>
+        <div class="card">
+          <h2>Selected Work</h2>
+
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  Sr. Full Stack Developer – Inovalon Data Platform (Inovalon)
+                </div>
+                <div class="project-year">Feb 2024 – Present</div>
+              </div>
+              <p class="project-body">
+                Sr. Full Stack Developer working on the Inovalon Data Platform.
+              </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  Full Stack .NET Developer – PGIM Investments (Prudential, Newark)
+                </div>
+                <div class="project-year">Oct 2023 – Feb 2024</div>
+              </div>
+              <p class="project-body">
+                Full Stack .NET Developer on the PGIM Investments platform.
+              </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  Sr. Full Stack Developer – Inovalon Data Platform (Inovalon)
+                </div>
+                <div class="project-year">Apr 2021 – Sep 2023</div>
+              </div>
+              <p class="project-body">
+                Sr. Full Stack Developer on the Inovalon Data Platform.
+              </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  Full Stack Developer – COBAM / POQ / CID (Wells Fargo Bank, Charlotte)
+                </div>
+                <div class="project-year">Jun 2020 – Mar 2021</div>
+              </div>
+              <p class="project-body">
+                Full Stack Developer for COBAM / POQ / CID client onboarding applications.
+              </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  Sr. .NET Developer – Digital Standard Program (MasterCard, O'Fallon)
+                </div>
+                <div class="project-year">Dec 2019 – May 2020</div>
+              </div>
+              <p class="project-body">
+                Sr. .NET Developer on the Digital Standard Program.
+              </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  .NET / UI Developer – COBAM / POQ / CID (Wells Fargo, Charlotte)
+                </div>
+                <div class="project-year">Dec 2017 – Nov 2019</div>
+              </div>
+              <p class="project-body">
+                .NET / UI Developer for COBAM / POQ / CID client onboarding systems.
+              </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  .NET Core / UI Developer – Investment Systems (Mutual of Omaha, Omaha)
+                </div>
+                <div class="project-year">May 2017 – Dec 2017</div>
+              </div>
+              <p class="project-body">
+                .NET Core / UI Developer on Investment Systems.
+              </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  Sr. .NET Developer – Transport Management System (TMS – GIS) (Missouri DOT, Jefferson City)
+                </div>
+                <div class="project-year">Aug 2016 – May 2017</div>
+              </div>
+              <p class="project-body">
+                Sr. .NET Developer for the Transport Management System (TMS – GIS).
+              </p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-header">
+                <div class="project-title">
+                  .NET Developer – Commercial Loan Approval System (CLAS) (M&amp;T Bank, Buffalo)
+                </div>
+                <div class="project-year">Sep 2015 – Jul 2016</div>
+              </div>
+              <p class="project-body">
+                .NET Developer on the Commercial Loan Approval System (CLAS).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right column: contact + highlights -->
+    <aside id="contact">
+      <section>
+        <span class="pill">Contact</span>
+        <div class="card">
+          <h2>Get in touch</h2>
+          <p class="contact-text">
+            For roles in full‑stack engineering, cloud data platforms, or analytics,
+            reach out via email or LinkedIn with a brief description of your team and tech stack.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <span class="pill">Highlights</span>
+        <div class="card">
+          <h2>At a glance</h2>
+          <ul style="list-style: disc; padding-left: 18px; margin-top: 6px; font-size: 0.88rem; color: #d1d5db;">
+            <li>9+ years in enterprise web, data, and analytics.</li>
+            <li>Comfortable owning projects from design to production.</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+
+    <footer>
+      © <span id="year"></span> Raja Thammineni · Built with HTML, CSS &amp; JavaScript.
+    </footer>
+  </main>
+
+  <script>
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Click avatar to scroll to contact
+    const avatarWrapper = document.querySelector(".avatar-wrapper");
+    avatarWrapper.addEventListener("click", () => {
+      const contactSection = document.getElementById("contact");
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
